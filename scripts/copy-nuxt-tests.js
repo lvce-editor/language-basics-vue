@@ -10,10 +10,7 @@ const REPO = 'https://github.com/nuxt/nuxt'
 const COMMIT = '163988449cf31b4fccb487be88281eda1591bbac'
 
 const getTestName = (line) => {
-  return (
-    'nuxt-' +
-    line.toLowerCase().slice(2).trim().replaceAll(' ', '-').replaceAll('/', '-')
-  )
+  return 'nuxt-' + line.toLowerCase().slice(2).trim().replaceAll(' ', '-').replaceAll('/', '-')
 }
 
 const copyVueFile = async (file) => {

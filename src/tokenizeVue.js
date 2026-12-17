@@ -429,19 +429,10 @@ export const tokenizeLine = (line, lineState) => {
         }
         break
       case State.InsideStyleContent:
-        if (
-          (next =
-            part.match(RE_STYLE_CONTENT_END) ||
-            part.match(RE_STYLE_CONTENT_END_2))
-        ) {
+        if ((next = part.match(RE_STYLE_CONTENT_END) || part.match(RE_STYLE_CONTENT_END_2))) {
           token = TokenType.TagName
           state = State.AfterClosingTagName
-          tokens.push(
-            TokenType.PunctuationTag,
-            2,
-            TokenType.TagName,
-            next[0].length - 1,
-          )
+          tokens.push(TokenType.PunctuationTag, 2, TokenType.TagName, next[0].length - 1)
           embeddedLanguageEnd = index
           index += next[0].length
           embeddedLanguage = ''

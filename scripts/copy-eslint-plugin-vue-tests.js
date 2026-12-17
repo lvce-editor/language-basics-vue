@@ -10,10 +10,7 @@ const REPO = 'https://github.com/vuejs/eslint-plugin-vue'
 const COMMIT = 'b3129f9f3551f1ac189a0ee84b43561b3d0e4cc2'
 
 const getTestName = (line) => {
-  return (
-    'eslint-plugin-vue-' +
-    line.toLowerCase().trim().replaceAll(' ', '-').replaceAll('/', '-')
-  )
+  return 'eslint-plugin-vue-' + line.toLowerCase().trim().replaceAll(' ', '-').replaceAll('/', '-')
 }
 
 const getAllTests = async (folder) => {
@@ -49,13 +46,9 @@ const main = async () => {
   process.chdir(`${root}/.tmp/eslint-plugin-vue`)
   await execaCommand(`git checkout ${COMMIT}`)
   process.chdir(root)
-  await cp(
-    `${root}/.tmp/eslint-plugin-vue/tests/fixtures`,
-    `${root}/.tmp/eslint-plugin-vue-fixtures`,
-    {
-      recursive: true,
-    },
-  )
+  await cp(`${root}/.tmp/eslint-plugin-vue/tests/fixtures`, `${root}/.tmp/eslint-plugin-vue-fixtures`, {
+    recursive: true,
+  })
   const allTests = await getAllTests(`${root}/.tmp/eslint-plugin-vue-fixtures`)
   await writeTestFiles(allTests)
 }
