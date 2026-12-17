@@ -10,16 +10,7 @@ const REPO = 'https://github.com/vuejs/docs'
 const COMMIT = 'ca0ece79806b1873cb5275f39a3865569f67b0ca'
 
 const getTestName = (line) => {
-  return (
-    'vue-docs-' +
-    line
-      .toLowerCase()
-      .trim()
-      .replaceAll(' ', '-')
-      .replaceAll('/', '-')
-      .replace('template.html', '.vue')
-      .replace('-src-', '-')
-  )
+  return 'vue-docs-' + line.toLowerCase().trim().replaceAll(' ', '-').replaceAll('/', '-').replace('template.html', '.vue').replace('-src-', '-')
 }
 
 const getAllTests = async (folder) => {
@@ -55,13 +46,9 @@ const main = async () => {
   process.chdir(`${root}/.tmp/vue-docs`)
   await execaCommand(`git checkout ${COMMIT}`)
   process.chdir(root)
-  await cp(
-    `${root}/.tmp/vue-docs/src/examples`,
-    `${root}/.tmp/vue-docs-examples`,
-    {
-      recursive: true,
-    },
-  )
+  await cp(`${root}/.tmp/vue-docs/src/examples`, `${root}/.tmp/vue-docs-examples`, {
+    recursive: true,
+  })
   const allTests = await getAllTests(`${root}/.tmp/vue-docs-examples`)
   await writeTestFiles(allTests)
 }

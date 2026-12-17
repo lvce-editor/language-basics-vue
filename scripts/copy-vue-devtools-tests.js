@@ -10,15 +10,7 @@ const REPO = 'https://github.com/vuejs/devtools'
 const COMMIT = 'bc09ebf720bdb8216b6231d0f27400ada098cd39'
 
 const getTestName = (line) => {
-  return (
-    'vue-devtools-' +
-    line
-      .toLowerCase()
-      .trim()
-      .replaceAll(' ', '-')
-      .replaceAll('/', '-')
-      .replace('src-features', '')
-  )
+  return 'vue-devtools-' + line.toLowerCase().trim().replaceAll(' ', '-').replaceAll('/', '-').replace('src-features', '')
 }
 
 const getAllTests = async (folder) => {
@@ -54,13 +46,9 @@ const main = async () => {
   process.chdir(`${root}/.tmp/vue-devtools`)
   await execaCommand(`git checkout ${COMMIT}`)
   process.chdir(root)
-  await cp(
-    `${root}/.tmp/vue-devtools/packages/app-frontend`,
-    `${root}/.tmp/vue-devtools-frontend`,
-    {
-      recursive: true,
-    },
-  )
+  await cp(`${root}/.tmp/vue-devtools/packages/app-frontend`, `${root}/.tmp/vue-devtools-frontend`, {
+    recursive: true,
+  })
   const allTests = await getAllTests(`${root}/.tmp/vue-devtools-frontend`)
   await writeTestFiles(allTests)
 }
